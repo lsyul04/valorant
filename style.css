@@ -1,0 +1,383 @@
+/* 1. 공식 발로란트 폰트 불러오기 */
+@import url('https://fonts.cdnfonts.com/css/valorant');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 글로벌 배경 및 폰트 설정 (중복 코드 통합) */
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden; /* 가로 스크롤 방지 */
+    background-color: #000;
+    font-family: 'Valorant', sans-serif; /* 발로란트 폰트 적용 */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* 🚨 챔스배경.jpeg -> bg.jpeg 로 파일명 변경 필수! */
+    background-image: url('bg.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+/* 배경 블렌딩 효과 (Frame별 배경 이미지) */
+.blended-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 🚨 띄어쓰기 없는 파일명으로 변경 (Frame 3.png -> frame3.png) */
+.frame3 .blended-content { background-image: url('frame3.png'); }
+.frame4 .blended-content { background-image: url('frame4.png'); }
+.frame5 .blended-content { background-image: url('frame5.png'); }
+.frame6 .blended-content { background-image: url('frame6.png'); }
+
+/* 상호작용 레이어 */
+.interactive-layer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* 카드 공통 스타일 및 호버 효과 */
+.card {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    position: relative;
+}
+
+.card:hover {
+    transform: scale(1.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 30px rgba(255, 184, 0, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Frame 3: 팀 페이지 (Grid 구조) */
+.regions-container {
+    display: grid;
+    grid-template-areas: 
+        ". emea ."
+        "pac . cn"
+        ". amer .";
+    gap: 40px;
+}
+.region-card { width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; }
+.emea { grid-area: emea; }
+.pac { grid-area: pac; }
+.amer { grid-area: amer; }
+.cn { grid-area: cn; }
+
+/* Frame 5: 스킨 페이지 (3단 Grid) */
+.skins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 80%;
+    margin: 0 auto;
+}
+.skin-card {
+    height: 250px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 184, 0, 0.3);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #FFB800;
+}
+
+/* 흐르는 글씨 (Ticker) */
+.ticker-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+    background: rgba(0,0,0,0.3);
+}
+.ticker-container.top { transform: rotate(180deg); }
+.ticker { display: flex; white-space: nowrap; animation: scroll 30s linear infinite; }
+.ticker span { font-size: 2.5rem; font-weight: 900; margin-right: 2rem; letter-spacing: 2px; }
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Frame 2: 메뉴 리스트 및 텍스트 채워지는 애니메이션 */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 60%;
+    margin: 0 auto;
+}
+.menu-item {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+.menu-item:hover {
+    background: rgba(30, 30, 30, 0.9);
+}
+.menu-item .indicator { color: #FFB800; font-size: 2rem; }
+.text-wrapper { overflow: hidden; display: inline-block; }
+
+.menu-item .text { 
+    color: #FFB800; 
+    font-size: 4rem; 
+    display: inline-block;
+    clip-path: inset(0 100% 0 0); /* 왼쪽에서부터 가려짐 */
+    transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-item:hover .text {
+    clip-path: inset(0 0 0 0); /* 마우스 올리면 전체 나타남 */
+}
+
+/* 돌아가기 버튼 */
+.back-btn {
+    position: absolute;
+    bottom: 80px;
+    right: 40px;
+    padding: 10px 30px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    text-decoration: none;
+    border: 1px solid #FFB800;
+    font-size: 1rem;
+    z-index: 100;
+}
+.back-btn:hover { background: #FFB800; color: black; }
+
+/* 📱 모바일 반응형 디자인 (가산점 요소!) */
+@media (max-width: 768px) {
+    /* 1. 글씨 크기 축소 */
+    .ticker span { font-size: 1.5rem; }
+    .menu-item .text { font-size: 2rem; }
+    .menu-list { width: 90%; }
+    
+    /* 2. 스킨 페이지: 가로 3칸 -> 세로 1칸으로 변경하여 모바일에 맞춤 */
+    .skins-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .skin-card {
+        height: 150px;
+        font-size: 1.5rem;
+    }
+
+    /* 3. 팀 페이지: 복잡한 배치를 모바일용으로 세로 정렬 */
+    .regions-container {
+        grid-template-areas: 
+            "emea"
+            "pac"
+            "cn"
+            "amer";
+        gap: 20px;
+    }
+    .region-card { width: 120px; height: 120px; }
+}
+/* --- 중앙 로고 정렬 및 크기 설정 --- */
+.hero-link {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+}
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.center-logo {
+    width: 40%; /* 로고 크기 조절 (너무 크면 줄여주세요) */
+    max-width: 500px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* 로고에 마우스를 올렸을 때 금빛으로 빛나며 커지는 효과 */
+.center-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(255, 184, 0, 0.5));
+}
+
+
+/* 📱 모바일 화면에서는 로고를 더 크게 */
+@media (max-width: 768px) {
+    .center-logo {
+        width: 70%;
+    }
+}
+/* --- 상단 좌측 미니 로고 크기 및 위치 --- */
+.small-logo {
+    position: absolute;
+    top: 30px;  /* 위에서부터의 여백 */
+    left: 30px; /* 왼쪽에서부터의 여백 */
+    z-index: 100; /* 항상 맨 위에 보이게 설정 */
+}
+
+.mini-logo-img {
+    width: 125px; /* 💡 이 숫자를 조절해서 크기를 변경하세요! (예: 더 작게 원하면 15px, 20px) */
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+/* 미니 로고에 마우스를 올렸을 때 살짝 커지는 효과 (선택사항) */
+.mini-logo-img:hover {
+    transform: scale(1.1);
+}
+/* --- 지역 카드 및 로고, 글씨 디자인 --- */
+.region-card { 
+    width: 200px; 
+    height: 200px; 
+    display: flex; 
+    flex-direction: column; /* 이미지와 글씨를 위아래로 배치 */
+    align-items: center; 
+    justify-content: center;
+    gap: 15px; /* 이미지와 글씨 사이 간격 */
+    background: rgba(0, 0, 0, 0.6); 
+    border: 1px solid rgba(255, 184, 0, 0.3); 
+}
+
+.region-logo {
+    width: 50%; /* 글씨가 들어갈 공간을 위해 이미지 비율을 살짝 줄였습니다 */
+    height: auto;
+    object-fit: contain;
+}
+
+.region-name {
+    color: #FFB800; /* 발로란트 골드 색상 */
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+/* --- 스케줄 페이지 스타일 --- */
+.schedule-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 80%;
+}
+
+.page-title {
+    color: #FFB800;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(255, 184, 0, 0.5);
+}
+
+.schedule-list {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+}
+
+.schedule-card {
+    flex: 1;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 184, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.schedule-card .year {
+    color: #fff;
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.schedule-card .city {
+    color: #FFB800;
+    font-size: 1.5rem;
+}
+
+/* 📱 스케줄 페이지 모바일 반응형 */
+@media (max-width: 768px) {
+    .page-title { font-size: 2rem; }
+    
+    .schedule-list {
+        flex-direction: column; /* 모바일에서는 세로로 나열 */
+    }
+    
+    .schedule-card {
+        height: 100px;
+    }
+}
+/* --- 스킨 갤러리 카드 디자인 --- */
+.skin-card {
+    height: 220px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 184, 0, 0.3);
+    display: flex;
+    flex-direction: column; /* 이미지와 글씨를 세로로 정렬 */
+    align-items: center;    /* 가로 중앙 정렬 */
+    justify-content: center; /* 세로 중앙 정렬 */
+    gap: 15px; /* 이미지와 글씨 사이의 간격 */
+    padding: 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #FFB800;
+}
+
+/* 스킨 이미지 크기 조절 */
+.skin-img {
+    width: 80%; /* 박스 가로 크기의 80% 만큼 차지 */
+    height: auto;
+    max-height: 100px; /* 이미지가 너무 길어지는 것 방지 */
+    object-fit: contain; /* 비율 유지하며 쏙 들어가게 */
+}
+/* 스케줄 카드 높이 및 간격 조정 */
+.schedule-card {
+    flex: 1;
+    min-height: 180px; /* 로고가 들어가므로 높이를 살짝 늘림 */
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 184, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 5px;
+}
+
+/* --- 스케줄 로고 이미지 크기 --- */
+.schedule-logo {
+    width: 80%;
+    height: auto;
+    max-height: 60px; /* 로고가 너무 커지지 않도록 제한 */
+    object-fit: contain;
+}
